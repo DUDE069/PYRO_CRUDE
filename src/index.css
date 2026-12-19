@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --chart-ink: #18181b;
+    --chart-muted: #a1a1aa;
+    --chart-grid: rgba(24, 24, 27, 0.08);
+    --chart-soft: rgba(24, 24, 27, 0.06);
+    --tooltip-bg: #ffffff;
+    --tooltip-border: #e4e4e7;
+    --tooltip-text: #18181b;
+    --tooltip-muted: #71717a;
+    /* Schematic strokes */
+    --line: #a1a1aa;
+    --line-strong: #3f3f46;
+    --schematic-fill: #ffffff;
+    --accent-heat: #d97706;
+    --accent-safe: #059669;
+    --accent-danger: #dc2626;
+    color-scheme: light;
+  }
+
+  .dark {
+    --chart-ink: #fafafa;
+    --chart-muted: #71717a;
+    --chart-grid: rgba(250, 250, 250, 0.08);
+    --chart-soft: rgba(250, 250, 250, 0.06);
+    --tooltip-bg: #18181b;
+    --tooltip-border: #27272a;
+    --tooltip-text: #fafafa;
+    --tooltip-muted: #a1a1aa;
+    --line: #52525b;
+    --line-strong: #d4d4d8;
+    --schematic-fill: #18181b;
+    --accent-heat: #f59e0b;
+    --accent-safe: #34d399;
+    --accent-danger: #f87171;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-zinc-50 text-zinc-950 antialiased transition-colors duration-200;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  .dark body {
+    @apply bg-zinc-950 text-zinc-50;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    @apply border-zinc-200 dark:border-zinc-800;
+  }
+
+  ::selection {
+    @apply bg-amber-200 text-zinc-950 dark:bg-amber-800 dark:text-zinc-50;
+  }
+}
+
+@layer components {
+  /* Minimal surface */
+  .surface {
+    @apply bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg;
+  }
+
+  .surface-hover {
+    @apply surface hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors;
+  }
+
+  /* Single permanent integrity status bar */
+  .integrity-bar {
+    @apply fixed bottom-0 inset-x-0 z-50 border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-sm px-3 py-1.5 text-center text-[0.58rem] sm:text-[0.65rem] leading-snug font-mono text-zinc-500 dark:text-zinc-400;
+  }
+
+  /* Top navigation bar */
+  .nav-bar {
+    @apply sticky top-0 z-40 border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-sm px-4 py-2.5;
+  }
+
+  /* KPI Tile */
+  .kpi-tile {
+    @apply surface p-2.5 flex flex-col gap-1;
+  }
+
+  .kpi-label {
+    @apply text-[0.65rem] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-medium;
+  }
+
+  .kpi-value {
+    @apply font-mono text-xl sm:text-2xl font-semibold leading-none text-zinc-950 dark:text-zinc-50;
+  }
+
+  .kpi-unit {
+    @apply text-[0.65rem] text-zinc-400 dark:text-zinc-500 font-mono;
+  }
+
+  /* Segmented control pills */
+  .segmented {
+    @apply inline-flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-lg;
+  }
+
+  .segment {
+    @apply px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all duration-150;
+  }
+
+  .segment-active {
+    @apply bg-white dark:bg-zinc-900 shadow-sm text-zinc-950 dark:text-zinc-50;
+  }
+
+  .segment-inactive {
+    @apply text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300;
+  }
+
+  /* Pill badge for phase/status */
+  .pill {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.6rem] font-medium uppercase tracking-wider whitespace-nowrap;
+  }
+
+  .pill-amber {
+    @apply pill bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800;
+  }
+
+  .pill-emerald {
+    @apply pill bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800;
+  }
+
+  .pill-red {
+    @apply pill bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-400 border border-red-200 dark:border-red-800;
+  }
+
+  .pill-zinc {
+    @apply pill bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-zinc-950 disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-zinc-950 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 focus:ring-zinc-400 dark:focus:ring-zinc-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-zinc-100 text-zinc-950 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 focus:ring-zinc-400 dark:focus:ring-zinc-600;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500 focus:ring-red-500;
+  }
+
+  /* Chart switcher pills */
+  .chart-switcher {
+    @apply inline-flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-lg;
+  }
+
+  .chart-switch-btn {
+    @apply inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 text-[0.65rem] font-medium rounded-md transition-all duration-150 whitespace-nowrap;
+  }
+
+  .chart-switch-btn-active {
+    @apply bg-white dark:bg-zinc-900 shadow-sm text-zinc-950 dark:text-zinc-50;
+  }
+
+  .chart-switch-btn-inactive {
+    @apply text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300;
+  }
+
+  /* Drawer for advanced telemetry */
+  .drawer {
+    @apply fixed inset-0 z-50 flex;
+  }
+
+  .drawer-backdrop {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm;
+  }
+
+  .drawer-panel {
+    @apply w-full max-w-md bg-white dark:bg-zinc-900 border-l border-zinc-200 dark:border-zinc-800 shadow-xl flex flex-col;
+  }
+
+  /* Accordion for Q&A */
+  .accordion-item {
+    @apply py-1;
+  }
+
+  .accordion-header {
+    @apply flex items-start justify-between gap-3 w-full px-2 py-2.5 text-left text-sm font-medium text-zinc-950 dark:text-zinc-50 hover:text-amber-700 dark:hover:text-amber-400 transition-colors;
+  }
+
+  .accordion-content {
+    @apply px-2 pb-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed;
+  }
+
+  /* Category filter pills */
+  .filter-pill {
+    @apply px-3 py-1 text-[0.7rem] font-medium rounded-full transition-all duration-150;
+  }
+
+  .filter-pill-active {
+    @apply bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950;
+  }
+
+  .filter-pill-inactive {
+    @apply bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700;
+  }
+
+  /* Section dividers */
+  .section-divider {
+    @apply border-t border-zinc-200 dark:border-zinc-800 my-8;
+  }
+
+  /* Minimal table */
+  .min-table {
+    @apply w-full text-sm text-zinc-700 dark:text-zinc-300;
+  }
+
+  .min-table th {
+    @apply text-left py-2 px-3 font-medium text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800 whitespace-nowrap;
+  }
+
+  .min-table td {
+    @apply py-2 px-3 border-b border-zinc-100 dark:border-zinc-800/50 align-top;
+  }
+
+  .min-table tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.zinc.300') transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.zinc.300');
+    border-radius: 3px;
+  }
+
+  .dark .scrollbar-thin {
+    scrollbar-color: theme('colors.zinc.700') transparent;
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.zinc.700');
+  }
+}

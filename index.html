@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAFAFA" />
+    <title>P2P — Plastic to Pyrolytic Fuel | RSBVP 2026–2027 Digital Twin</title>
+    <meta
+      name="description"
+      content="Virtual Demonstration & Digital Twin — Plastic to Pyrolytic Fuel (P2P), Meena Kumari, KV Goalpara, RSBVP 2026–2027"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply persisted theme before first paint (default: Exhibition Light Mode)
+      (function () {
+        try {
+          var t = localStorage.getItem("p2p-theme");
+          if (t === "dark") document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = t === "dark" ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
